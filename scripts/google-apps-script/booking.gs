@@ -72,7 +72,7 @@
 // ---------------------------------------------------------------------------
 
 /** Where booking enquiries are sent. Comma-separate several addresses. */
-var NOTIFY_EMAIL = "reservations@still-season.example.com";
+var NOTIFY_EMAIL = "stillseason@defoy.in";
 
 /** Shared secret. Must match BOOKING_WEBHOOK_SECRET on the website. */
 var BOOKING_SECRET = "";
@@ -87,7 +87,7 @@ var LOG_TO_SHEET = true;
  * Spreadsheet to log into. Leave empty when the script is bound to the
  * spreadsheet (Extensions → Apps Script); it then uses that spreadsheet.
  */
-var SHEET_ID = "1wcoEAL6KEWO0BulPLlwRkhsZ5DdFLFtFfCx-mpbAgOc";
+var SHEET_ID = "";
 
 /** Tab for the /contact form (email included, CMS room + rate). */
 var TAB_CONTACT = "Bookings";
@@ -215,10 +215,10 @@ function doPost(e) {
             checkout ? "Check-out: " + checkout : "",
             guests ? "Guests:    " + guests : "",
             "",
-            "Questions? Call or WhatsApp +91 00000 00000.",
+            "Questions? Call or WhatsApp +91 95418 98817.",
             "",
             "Still Season",
-            "reservations@still-season.example.com",
+            "stillseason@defoy.in",
           ]
             .filter(Boolean)
             .join("\n"),
@@ -365,7 +365,7 @@ function emailHtml_(receivedLabel, name, email, phone, room, rate, mealPlan, che
         '<p style="margin:24px 0 8px;color:#746a66;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase">Notes</p>' +
         '<div style="padding:14px 16px;background:#f7f4ef;border-left:3px solid #432911;color:#211c1c;font:14px/1.7 Arial,sans-serif;white-space:pre-wrap">' + escape_(notes || "—") + '</div>' +
       '</div>' +
-      '<div style="padding:16px 26px;background:#f5efe6;color:#746a66;font:11px/1.6 Arial,sans-serif">Still Season · Kashmir · reservations@still-season.example.com</div>' +
+      '<div style="padding:16px 26px;background:#f5efe6;color:#746a66;font:11px/1.6 Arial,sans-serif">Still Season · Kashmir · stillseason@defoy.in</div>' +
     '</div>' +
     '</div>';
 }
