@@ -67,6 +67,7 @@ import presidential1 from "@/public/Still-Season/presidential-1.webp";
 import presidential2 from "@/public/Still-Season/presidential-2.webp";
 import presidential3 from "@/public/Still-Season/presidential-3.webp";
 import presidential4 from "@/public/Still-Season/presidential-4.webp";
+import presidential5 from "@/public/Still-Season/presidential-5.webp";
 import reception from "@/public/Still-Season/reception.webp";
 import restaurant from "@/public/Still-Season/restaurant.webp";
 import restaurant2 from "@/public/Still-Season/restaurant-2.webp";
@@ -142,6 +143,7 @@ const FILES = {
   "presidential-2": presidential2,
   "presidential-3": presidential3,
   "presidential-4": presidential4,
+  "presidential-5": presidential5,
   restaurant,
   "restaurant-2": restaurant2,
   "dining-hall": diningHall,

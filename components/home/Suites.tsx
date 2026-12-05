@@ -43,7 +43,7 @@ const suiteImages: Record<string, ReturnType<typeof photo>[]> = {
     photo("family-3"),
   ],
   "presidential-room": [
-    photo("presidential-1"),
+    photo("presidential-5"),
     photo("presidential-2"),
     photo("presidential-3"),
   ],
