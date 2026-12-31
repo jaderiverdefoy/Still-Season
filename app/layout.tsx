@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import PreviewBridge from "@/components/PreviewBridge";
 import SiteChrome from "@/components/SiteChrome";
@@ -7,19 +7,20 @@ import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { site } from "@/lib/content";
 
 /* Xogul type system: Manrope carries the experience, Inter carries the
-   information. No serif, no mono, no decorative faces. */
-const inter = Inter({
-  subsets: ["latin"],
+   information. Fonts are self-hosted so builds never depend on
+   fonts.googleapis.com (which fails intermittently on Vercel). */
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   display: "swap",
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
   display: "swap",
   variable: "--font-manrope",
-  weight: ["500", "600", "700"],
+  weight: "200 800",
 });
 
 export const metadata: Metadata = {
