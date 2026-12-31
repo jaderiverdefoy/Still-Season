@@ -17,6 +17,15 @@ import type { SanityImage, SanityPost, SanityPostListItem } from "@/sanity/lib/t
 const FALLBACK_IMAGE = img.aerial;
 
 /**
+ * Default for the optional "Background OG image" field. When an editor does
+ * not upload a background/OG image for a post, this shared site image is used
+ * automatically behind the article title and for social previews.
+ */
+export const ARTICLE_HERO_IMAGE = img.hero;
+export const ARTICLE_HERO_IMAGE_ALT =
+  "Still Season by Defoy — a private balcony facing the mountains";
+
+/**
  * Blog fetches are cached with the `post` tag so the Sanity webhook can bust
  * them instantly, but they also carry a short time window. Without the window
  * a published post (and a slug that 404'd before publication) stayed cached
@@ -37,7 +46,7 @@ export type BlogPost = {
   read: string;
   image: string | StaticImageData;
   imageAlt: string;
-  /** Wide image at the top of the article — deliberately different from `image`. */
+  /** Background/OG image, falling back to ARTICLE_HERO_IMAGE when left empty. */
   heroImage: string | StaticImageData;
   heroImageAlt: string;
   /** Legacy paragraph array for the static fallback posts. */
@@ -86,9 +95,34 @@ function imageUrl(image?: SanityImage | null, width = 1600) {
 
 function mapSanityPost(post: SanityPostListItem | SanityPost): BlogPost {
   const full = post as SanityPost;
-  // No fallback to the cover image: the article hero stays empty until a hero
-  // image is uploaded, and the page then renders the title on a plain dark band.
+
+  // The "Background OG image" is optional: use the uploaded photo if present,
+  // otherwise fall back to the shared default automatically.
   const hero = full.heroImage?.asset ? full.heroImage : null;
+
+  // The "Featured image" is both the blog tile and the first image inside the
+  // article. If the body already opens with an image, swap that block's asset
+  // for the featured asset; otherwise prepend the featured image above the body.
+  const featuredBlock = post.mainImage?.asset
+    ? {
+        _type: "image",
+        _key: "featured-cover",
+        asset: post.mainImage.asset,
+        alt: post.mainImage.alt || post.title,
+        children: [],
+      }
+    : null;
+  let portableBody = full.body ?? null;
+  if (featuredBlock && Array.isArray(portableBody)) {
+    const blocks = [...portableBody];
+    if (blocks[0]?._type === "image") {
+      blocks[0] = { ...featuredBlock, _key: blocks[0]._key || "featured-cover" };
+    } else {
+      blocks.unshift(featuredBlock);
+    }
+    portableBody = blocks;
+  }
+
   return {
     slug: post.slug,
     title: post.title,
@@ -99,10 +133,10 @@ function mapSanityPost(post: SanityPostListItem | SanityPost): BlogPost {
     read: normaliseRead(post.readTime),
     image: imageUrl(post.mainImage),
     imageAlt: post.mainImage?.alt || post.title,
-    heroImage: hero ? imageUrl(hero, 1400) : "",
-    heroImageAlt: hero?.alt || post.title,
+    heroImage: hero ? imageUrl(hero, 1400) : ARTICLE_HERO_IMAGE,
+    heroImageAlt: hero?.alt || ARTICLE_HERO_IMAGE_ALT,
     body: null,
-    portableBody: full.body ?? null,
+    portableBody,
     author: post.author?.name,
     seo: full.seo
       ? {
